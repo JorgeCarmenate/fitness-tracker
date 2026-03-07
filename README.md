@@ -1,6 +1,6 @@
 # Fitness Tracker App
 
-**COP 4710 Final Project — Jorge Carmenate (PID: 6286973)**
+**COP 4710 Final Project**
 
 Full-stack fitness tracking application with a React frontend and Node.js/Express backend connected to MySQL.
 
