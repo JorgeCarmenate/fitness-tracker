@@ -48,7 +48,7 @@ Edit the `.env` file and replace `your_mysql_password_here` with your actual MyS
 ```
 DB_HOST=localhost
 DB_USER=root
-DB_PASSWORD=YOUR_ACTUAL_PASSWORD
+DB_PASSWORD=your_mysql_password_here
 DB_NAME=fitness_tracker
 PORT=5000
 ```
