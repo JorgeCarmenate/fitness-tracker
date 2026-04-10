@@ -14,11 +14,11 @@ USE fitness_tracker;
 -- TABLE: User
 -- ============================================================
 CREATE TABLE User (
-    user_id   INT          PRIMARY KEY,
+    user_id   INT          PRIMARY KEY AUTO_INCREMENT,
     name      VARCHAR(100) NOT NULL,
-    email     VARCHAR(100) NOT NULL,
+    email     VARCHAR(100) UNIQUE NOT NULL,
     age       INT,
-    weight    INT
+    weight    DECIMAL(5,2)
 );
 
 -- ============================================================
@@ -36,9 +36,9 @@ CREATE TABLE CATEGORY (
 -- (Each workout belongs to one user)
 -- ============================================================
 CREATE TABLE Workout (
-    workout_id       INT          PRIMARY KEY,
+    workout_id       INT          PRIMARY KEY AUTO_INCREMENT,
     workout_date     DATE         NOT NULL,
-    duration_minutes INT,
+    duration_minutes INT CHECK (duration_minutes > 0),
     workout_type     VARCHAR(50),
     user_id          INT          NOT NULL,
     FOREIGN KEY (user_id) REFERENCES User(user_id)

@@ -38,13 +38,13 @@ router.get('/user/:userId', async (req, res) => {
 // POST create new workout
 router.post('/', async (req, res) => {
     try {
-        const { workout_id, workout_date, duration_minutes, workout_type, user_id } = req.body;
-        await pool.query(
-            `INSERT INTO Workout (workout_id, workout_date, duration_minutes, workout_type, user_id)
-             VALUES (?, ?, ?, ?, ?)`,
-            [workout_id, workout_date, duration_minutes, workout_type, user_id]
+        const { workout_date, duration_minutes, workout_type, user_id } = req.body;
+        const [result] = await pool.query(
+            `INSERT INTO Workout ( workout_date, duration_minutes, workout_type, user_id)
+             VALUES ( ?, ?, ?, ?)`,
+            [ workout_date, duration_minutes, workout_type, user_id]
         );
-        res.status(201).json({ message: 'Workout created', workout_id });
+        res.status(201).json({ message: 'Workout created', workout_id: result.insertId });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
